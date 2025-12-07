@@ -1,0 +1,108 @@
+:root{
+  --bg: #0554f2;
+  --card: #fff;
+  --accent: #222;
+  --radius: 12px;
+  --shadow: 0 8px 24px rgba(20,30,50,0.12);
+}
+
+*{box-sizing: border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background: var(--bg);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:24px;
+  color:var(--accent);
+}
+
+/* page container */
+.container{
+  width:100%;
+  max-width:760px;
+  text-align:center;
+  color:  white;
+  
+}
+
+/* title */
+.title{
+  margin:0 0 18px 0;
+  font-weight:600;
+  font-size:70px;
+}
+
+/* viewer area */
+.viewer-wrap{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  margin: 0 auto;
+}
+
+/* the book card */
+.book{
+  width: 80%;
+  max-width:640px;
+  aspect-ratio: 16/10; /* keeps nice proportions */
+  background:var(--card);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  perspective:1200px; /* for 3d flip */
+}
+
+/* image inside book */
+.book img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+  transform-origin:center right; /* look like page turning */
+  backface-visibility:hidden;
+  transition: transform 420ms cubic-bezier(.2,.9,.2,1), opacity 200ms;
+  will-change: transform, opacity;
+}
+
+/* flipping state */
+.book.flipping img{
+  transform: rotateY(-92deg) translateZ(0);
+  opacity:0;
+}
+
+/* controls */
+.controls{
+  margin-top:16px;
+  display:flex;
+  gap:12px;
+  justify-content:center;
+}
+
+.btn{
+  padding:10px 16px;
+  border-radius:8px;
+  border:0;
+  background:#111;
+  color:#fff;
+  cursor:pointer;
+  font-size:15px;
+  box-shadow: 0 6px 14px rgba(0,0,0,0.08);
+}
+.btn:active{transform:translateY(1px)}
+
+/* responsive tweaks */
+@media (max-width: 900px){
+  .book{ max-width:540px; width:92%; }
+  .title{ font-size:18px; }
+}
+@media (max-width: 480px){
+  .book{ max-width:420px; aspect-ratio: 4/3; border-radius:10px; }
+  .btn{ padding:9px 12px; font-size:14px; }
+  .controls{ gap:10px; flex-wrap:wrap; }
+}
