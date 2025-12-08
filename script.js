@@ -1,9 +1,15 @@
 // Put at least 4 images here; change file names/paths if needed.
 const images = [
-  "dave copy.jpg",
-  "Lets-design copy.jpg",
-  "dave copy.jpg",
-  "Lets-design copy.jpg"
+  "img 1.jpg",
+  "img 2.jpg",
+  "img 3.jpg",
+  "img 4.jpg",
+  "img 5.jpg",
+  "img 6.jpg",
+  "img 7.jpg",
+  "end.png"
+  
+
 ];
 
 let index = 0;
